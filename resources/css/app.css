@@ -1,0 +1,621 @@
+
+@import url('https://fonts.bunny.net/css?family=space-grotesk:400,500,600,700|inter:400,500,600,700');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   CATGYM — PREMIUM FITNESS DESIGN SYSTEM
+========================================= */
+
+:root {
+    --bg: #101114;
+    --surface: #191a1f;
+    --surface-2: #222329;
+    --surface-3: #2b2c33;
+
+    --border: rgba(255,255,255,.08);
+
+    --text: #f5f5f5;
+    --muted: #9698a3;
+
+    --accent: #ff8a24;
+    --accent-hover: #ff7014;
+    --accent-soft: rgba(255,138,36,.12);
+
+    --success: #35c98b;
+    --danger: #ff626e;
+    --warning: #f4bd48;
+
+    --radius: 14px;
+    --radius-lg: 20px;
+
+    --shadow: 0 10px 35px rgba(0,0,0,.22);
+    --transition: all .25s ease;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border-color: var(--border);
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text);
+    letter-spacing: -.035em;
+    line-height: 1.25;
+}
+
+h1 {
+    font-weight: 700;
+    letter-spacing: -.05em;
+}
+
+p {
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--accent);
+    color: #111;
+}
+
+/* =========================================
+   BACKGROUNDS
+========================================= */
+
+.bg-gray-100,
+.bg-gray-50 {
+    background: var(--bg) !important;
+}
+
+.bg-white {
+    background: var(--surface) !important;
+    color: var(--text);
+}
+
+.bg-gray-200 {
+    background: var(--surface-2) !important;
+    color: var(--text);
+}
+
+.bg-gray-900,
+.bg-gray-800 {
+    background: var(--accent) !important;
+    color: #17120d !important;
+}
+
+.bg-gray-900:hover,
+.bg-gray-800:hover {
+    background: var(--accent-hover) !important;
+    color: white !important;
+}
+
+.hover\:bg-gray-50:hover,
+.hover\:bg-gray-100:hover,
+.focus\:bg-gray-100:focus {
+    background: var(--surface-2) !important;
+}
+
+/* =========================================
+   TEXT COLORS
+========================================= */
+
+.text-gray-900,
+.text-gray-800,
+.text-gray-700,
+.text-black {
+    color: var(--text) !important;
+}
+
+.text-gray-600,
+.text-gray-500,
+.text-gray-400 {
+    color: var(--muted) !important;
+}
+
+.text-white {
+    color: #fff !important;
+}
+
+.text-orange-500,
+.text-orange-600 {
+    color: var(--accent) !important;
+}
+
+.text-green-700,
+.text-green-800 {
+    color: var(--success) !important;
+}
+
+.text-red-600,
+.text-red-700,
+.text-red-800 {
+    color: var(--danger) !important;
+}
+
+.hover\:text-gray-700:hover,
+.hover\:text-gray-900:hover {
+    color: var(--accent) !important;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+nav {
+    background: rgba(19,20,24,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+}
+
+nav a {
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: var(--accent) !important;
+}
+
+nav .border-indigo-400,
+nav .border-indigo-500 {
+    border-color: var(--accent) !important;
+}
+
+nav .text-indigo-700 {
+    color: var(--accent) !important;
+}
+
+nav .hover\:text-gray-700:hover {
+    color: var(--accent) !important;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -.07em;
+    color: white;
+}
+
+.brand span,
+.accent {
+    color: var(--accent);
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+h1.text-5xl,
+h1.text-6xl,
+h1.text-7xl {
+    line-height: 1.05;
+}
+
+h2 {
+    font-weight: 600;
+}
+
+.underline {
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+}
+
+/* =========================================
+   CARDS & SURFACES
+========================================= */
+
+.bg-white.rounded,
+.bg-white.rounded-md,
+.bg-white.rounded-lg {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.bg-white.rounded:hover,
+.bg-white.rounded-md:hover,
+.bg-white.rounded-lg:hover {
+    border-color: rgba(255,138,36,.3);
+}
+
+.shadow,
+.shadow-sm,
+.shadow-md,
+.shadow-lg {
+    box-shadow: var(--shadow);
+}
+
+.rounded {
+    border-radius: var(--radius);
+}
+
+.rounded-lg {
+    border-radius: var(--radius-lg);
+}
+
+.rounded-xl {
+    border-radius: 24px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.btn {
+    transition: var(--transition);
+}
+
+button.bg-gray-900,
+button.bg-gray-800 {
+    border: none;
+    border-radius: 9px;
+    padding: .65rem 1.3rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    box-shadow: 0 4px 14px rgba(255,138,36,.15);
+}
+
+button.bg-gray-900:hover,
+button.bg-gray-800:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(255,138,36,.25);
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    padding: .85rem 1.7rem;
+    background: var(--accent);
+    color: #17120d;
+    font-weight: 700;
+    border-radius: 9px;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: var(--accent-hover);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-ghost {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: .85rem 1.7rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* =========================================
+   INPUTS & FORMS
+========================================= */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+    background: var(--surface-2) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+    padding: .65rem .85rem;
+    transition: var(--transition);
+    width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #777985 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(255,138,36,.13) !important;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+    accent-color: var(--accent);
+}
+
+select option {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+label {
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+}
+
+thead,
+th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+th, td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+tbody tr {
+    transition: var(--transition);
+}
+
+tbody tr:hover {
+    background: rgba(255,255,255,.025);
+}
+
+/* =========================================
+   ALERTS & STATUS
+========================================= */
+
+.bg-green-100 {
+    background: rgba(53,201,139,.12) !important;
+    border: 1px solid rgba(53,201,139,.2);
+}
+
+.bg-red-100 {
+    background: rgba(255,98,110,.12) !important;
+    border: 1px solid rgba(255,98,110,.2);
+}
+
+.bg-yellow-50 {
+    background: rgba(244,189,72,.09) !important;
+}
+
+.bg-blue-50 {
+    background: rgba(80,150,255,.09) !important;
+}
+
+.border-yellow-200 {
+    border-color: rgba(244,189,72,.25) !important;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(255,138,36,.20),
+            transparent 48%
+        ),
+        linear-gradient(135deg, #202126, #15161a);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 5rem 3.5rem;
+    box-shadow: var(--shadow);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,138,36,.12);
+    right: -100px;
+    bottom: -160px;
+    z-index: -1;
+}
+
+.hero h1 {
+    max-width: 850px;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+nav[aria-label="Pagination Navigation"] {
+    background: transparent;
+    border: none;
+}
+
+nav[aria-label="Pagination Navigation"] a,
+nav[aria-label="Pagination Navigation"] span {
+    border-radius: 7px;
+}
+
+/* =========================================
+   DROPDOWNS
+========================================= */
+
+[x-cloak] {
+    display: none !important;
+}
+
+nav [role="menu"],
+nav [role="listbox"] {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+nav [role="menu"] a:hover {
+    background: var(--surface-3);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #42434b;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* =========================================
+   FOCUS & ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 3rem 1.5rem;
+        border-radius: 16px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+
+    .hero .flex {
+        flex-wrap: wrap;
+    }
+
+    .hero .btn,
+    .hero .btn-ghost {
+        width: 100%;
+        text-align: center;
+    }
+
+    .max-w-6xl,
+    .max-w-7xl {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    table {
+        font-size: .85rem;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 2.5rem 1.2rem;
+    }
+
+    h1 {
+        letter-spacing: -.04em;
+    }
+
+    .brand {
+        font-size: 1.4rem;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
