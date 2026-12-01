@@ -32,7 +32,8 @@ class DashboardController extends Controller
                 );
 
             $tips = Tip::whereIn('coach_user_id', Coach::idVariants($user->id))->get();
-            $pending = Consultation::whereIn('coach_id', Coach::idVariants($coach->id))
+            $pending = Consultation::where('coach_id', (string) $coach->id)
+                ->where('accuser_role', 'coach')
                 ->where('status', 'pending')
                 ->count();
 

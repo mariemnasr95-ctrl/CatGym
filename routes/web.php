@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DietPlanController;
 use App\Http\Controllers\CoachClassController;
 use App\Http\Controllers\CoachEarningsController;
+use App\Http\Controllers\DirectChatController;
 use App\Http\Controllers\TipController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\GymClassController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ChatController;
 
 Route::view('/', 'home')->name('home');
 
@@ -54,8 +56,21 @@ Route::middleware('auth')->group(function () {
     Route::post('/consultations/{consultation}/messages', [ConsultationController::class, 'message'])->name('consultations.message');
 });
 
-Route::middleware(['auth', 'role:client'])->post('/consultations', [ConsultationController::class, 'store'])->name('consultations.store');
-Route::middleware(['auth', 'role:coach'])->patch('/consultations/{consultation}/status', [ConsultationController::class, 'updateStatus'])->name('consultations.status');
+Route::middleware(['auth', 'role:client,coach'])->post('/consultations', [ConsultationController::class, 'store'])->name('consultations.store');
+
+Route::middleware(['auth', 'role:coach,client'])->prefix('chat')->name('chat.')->group(function () {
+    Route::get('/', [ChatController::class, 'show'])->name('show');
+    Route::get('/messages', [ChatController::class, 'poll'])->name('poll');
+    Route::post('/', [ChatController::class, 'send'])->name('send');
+});
+
+// Direct chat coach <-> client
+Route::middleware(['auth', 'role:coach,client'])->prefix('messages')->name('direct.')->group(function () {
+    Route::get('/', [DirectChatController::class, 'index'])->name('index');
+    Route::get('/{user}', [DirectChatController::class, 'show'])->name('show');
+    Route::get('/{user}/poll', [DirectChatController::class, 'poll'])->name('poll');
+    Route::post('/{user}', [DirectChatController::class, 'send'])->name('send');
+});
 
 Route::middleware(['auth', 'role:coach'])->prefix('diet')->name('diet.')->group(function () {
     Route::get('/create', [DietPlanController::class, 'create'])->name('create');
@@ -85,6 +100,13 @@ Route::middleware(['auth', 'role:client'])
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::patch('/consultations/{consultation}/decision', [ConsultationController::class, 'decide'])->name('consultations.decide');
+
+    Route::get('/chat', [ChatController::class, 'adminIndex'])->name('chat.index');
+    Route::get('/chat/{user}', [ChatController::class, 'adminThread'])->name('chat.show');
+    Route::get('/chat/{user}/messages', [ChatController::class, 'adminPoll'])->name('chat.poll');
+    Route::post('/chat/{user}', [ChatController::class, 'adminSend'])->name('chat.send');
 
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');

@@ -1,48 +1,148 @@
+
 <x-app-layout>
-    <div class="max-w-2xl mx-auto p-6">
-        <a href="{{ route('dashboard') }}" class="text-sm underline">← Dashboard</a>
-        <h1 class="text-2xl font-bold my-4">{{ $class ? 'Edit class' : 'New class' }}</h1>
+    <div class="coach-studio coach-form-page">
+
+        <div class="coach-page-top">
+            <a href="{{ route('dashboard') }}" class="coach-back-link">
+                ← BACK TO STUDIO
+            </a>
+            <span class="coach-eyebrow">CATGYM / CLASS MANAGEMENT</span>
+        </div>
+
+        <section class="coach-form-hero">
+            <span class="coach-eyebrow">BUILD YOUR NEXT SESSION</span>
+            <h1>{{ $class ? 'REFINE YOUR' : 'CREATE YOUR' }}<br><span>CLASS.</span></h1>
+            <p>
+                {{ $class
+                    ? 'Update your session details and keep your program up to date.'
+                    : 'Design a training experience that inspires members to move forward.'
+                }}
+            </p>
+        </section>
 
         @if ($errors->any())
-            <div class="bg-red-100 text-red-800 p-3 rounded mb-4">{{ $errors->first() }}</div>
+            <div class="coach-alert coach-alert-error">
+                <span>!</span>
+                <div>
+                    <strong>Please check your information.</strong>
+                    <p>{{ $errors->first() }}</p>
+                </div>
+            </div>
         @endif
 
-        <form method="POST" action="{{ $class ? route('coach.classes.update', $class) : route('coach.classes.store') }}"
-              class="bg-white p-6 rounded shadow grid gap-3">
+        <form method="POST"
+              action="{{ $class ? route('coach.classes.update', $class) : route('coach.classes.store') }}"
+              class="coach-class-form">
+
             @csrf
-            @if ($class) @method('PUT') @endif
+            @if ($class)
+                @method('PUT')
+            @endif
 
-            <input name="title" class="border rounded" placeholder="Title" value="{{ old('title', $class->title ?? '') }}" required>
-            <textarea name="description" rows="3" class="border rounded" placeholder="Description">{{ old('description', $class->description ?? '') }}</textarea>
-
-            <select name="category_id" class="border rounded" required>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected((string) old('category_id', $class->category_id ?? '') === (string) $category->id)>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
-
-            <div class="grid grid-cols-2 gap-3">
-                <select name="day" class="border rounded">
-                    @foreach (['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as $day)
-                        <option @selected(old('day', $class->day ?? '') === $day)>{{ $day }}</option>
-                    @endforeach
-                </select>
-                <input type="time" name="start_time" class="border rounded" value="{{ old('start_time', substr($class->start_time ?? '08:00', 0, 5)) }}" required>
-                <input type="number" name="capacity" class="border rounded" placeholder="Capacity" value="{{ old('capacity', $class->capacity ?? '') }}" required>
-                <input type="number" step="0.01" name="price" class="border rounded" placeholder="Price (TND)" value="{{ old('price', $class->price ?? '') }}" required>
+            <div class="coach-form-heading">
+                <span>01 / CLASS INFORMATION</span>
+                <small>Tell members what to expect.</small>
             </div>
 
-            <select name="level" class="border rounded">
-                @foreach (['beginner','intermediate','advanced'] as $level)
-                    <option value="{{ $level }}" @selected(old('level', $class->level ?? '') === $level)>
-                        {{ ucfirst($level) }}
-                    </option>
-                @endforeach
-            </select>
+            <div class="coach-form-field">
+                <label for="title">CLASS TITLE</label>
+                <input id="title" name="title" type="text"
+                       placeholder="e.g. Full Body Strength"
+                       value="{{ old('title', $class->title ?? '') }}"
+                       maxlength="100" required>
+            </div>
 
-            <button class="bg-gray-900 text-white rounded px-4 py-2 text-sm">Save</button>
+            <div class="coach-form-field">
+                <label for="description">DESCRIPTION</label>
+                <textarea id="description" name="description" rows="4"
+                          maxlength="1000"
+                          placeholder="Describe your class, its goals and what members can expect...">{{ old('description', $class->description ?? '') }}</textarea>
+            </div>
+
+            <div class="coach-form-field">
+                <label for="category_id">CATEGORY</label>
+                <select id="category_id" name="category_id" required>
+                    <option value="">Choose a category</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}"
+                            @selected((string) old('category_id', $class->category_id ?? '') === (string) $category->id)>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="coach-form-heading">
+                <span>02 / SCHEDULE & CAPACITY</span>
+                <small>Set the session details.</small>
+            </div>
+
+            <div class="coach-form-grid">
+                <div class="coach-form-field">
+                    <label for="day">DAY</label>
+                    <select name="day" id="day" required>
+                        @foreach (['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as $day)
+                            <option value="{{ $day }}"
+                                @selected(old('day', $class->day ?? 'Monday') === $day)>
+                                {{ $day }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="coach-form-field">
+                    <label for="start_time">START TIME</label>
+                    <input id="start_time" type="time" name="start_time"
+                           value="{{ old('start_time', substr($class->start_time ?? '08:00', 0, 5)) }}"
+                           required>
+                </div>
+
+                <div class="coach-form-field">
+                    <label for="capacity">MAXIMUM CAPACITY</label>
+                    <input id="capacity" type="number" name="capacity"
+                           min="1" max="200" placeholder="e.g. 15"
+                           value="{{ old('capacity', $class->capacity ?? '') }}"
+                           required>
+                </div>
+
+                <div class="coach-form-field">
+                    <label for="level">DIFFICULTY LEVEL</label>
+                    <select name="level" id="level" required>
+                        @foreach (['beginner','intermediate','advanced'] as $level)
+                            <option value="{{ $level }}"
+                                @selected(old('level', $class->level ?? 'beginner') === $level)>
+                                {{ ucfirst($level) }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="coach-form-field">
+                    <label for="price">PRICE (TND)</label>
+                    <input id="price" type="number" step="0.01"
+                           min="0" max="1000" name="price"
+                           placeholder="e.g. 25.00"
+                           value="{{ old('price', $class->price ?? '') }}"
+                           required>
+                </div>
+            </div>
+
+            <div class="coach-form-footer">
+                <a href="{{ route('dashboard') }}" class="coach-form-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="coach-btn">
+                    {{ $class ? 'Save changes ↗' : 'Publish class ↗' }}
+                </button>
+            </div>
+
         </form>
+
+        <footer class="coach-footer">
+            <span class="brand">CAT<span>GYM</span></span>
+            <p>DESIGNED FOR PERFORMANCE.</p>
+        </footer>
+
     </div>
 </x-app-layout>

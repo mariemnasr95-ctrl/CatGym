@@ -17,7 +17,7 @@
 
         @auth
             @if (auth()->user()->role === 'client')
-                <form method="POST" action="{{ route('tips.store', $coach) }}" class="bg-white p-4 rounded shadow mt-4 flex gap-2 items-end">
+                <form id="tip" method="POST" action="{{ route('tips.store', $coach) }}" class="bg-white p-4 rounded shadow mt-4 flex gap-2 items-end">
                     @csrf
                     <input type="number" step="0.5" min="1" max="500" name="amount" class="border rounded w-28" placeholder="TND" required>
                     <input name="message" class="border rounded flex-1" maxlength="200" placeholder="Say thanks (optional)">

@@ -31,8 +31,12 @@
                             <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">Users</x-nav-link>
                             <x-nav-link :href="route('admin.salaries.index')" :active="request()->routeIs('admin.salaries.*')">Salaries</x-nav-link>
                             <x-nav-link :href="route('admin.expenses.index')" :active="request()->routeIs('admin.expenses.*')">Expenses</x-nav-link>
+                            <x-nav-link :href="route('consultations.index')" :active="request()->routeIs('consultations.*')">Consultations</x-nav-link>
+                            <x-nav-link :href="route('admin.chat.index')" :active="request()->routeIs('admin.chat.*')">Chat</x-nav-link>
                         @else
                             <x-nav-link :href="route('consultations.index')" :active="request()->routeIs('consultations.*')">Consultations</x-nav-link>
+                            <x-nav-link :href="route('chat.show')" :active="request()->routeIs('chat.*')">Admin chat</x-nav-link>
+                            <x-nav-link :href="route('direct.index')" :active="request()->routeIs('direct.*')">Messages</x-nav-link>
                             <x-nav-link :href="route('diet.index')" :active="request()->routeIs('diet.*')">Diet</x-nav-link>
                         @endif
                         @if (auth()->user()->role === 'coach')
@@ -112,8 +116,12 @@
                     <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">Users</x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('admin.salaries.index')" :active="request()->routeIs('admin.salaries.*')">Salaries</x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('admin.expenses.index')" :active="request()->routeIs('admin.expenses.*')">Expenses</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('consultations.index')" :active="request()->routeIs('consultations.*')">Consultations</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('admin.chat.index')" :active="request()->routeIs('admin.chat.*')">Chat</x-responsive-nav-link>
                 @else
                     <x-responsive-nav-link :href="route('consultations.index')" :active="request()->routeIs('consultations.*')">Consultations</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('chat.show')" :active="request()->routeIs('chat.*')">Admin chat</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('direct.index')" :active="request()->routeIs('direct.*')">Messages</x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('diet.index')" :active="request()->routeIs('diet.*')">Diet</x-responsive-nav-link>
                 @endif
             @endauth
