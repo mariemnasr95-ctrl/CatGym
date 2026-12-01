@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -66,3 +67,7 @@ MongoDB PHP extension for the PHP runtime used by Laravel, then set `DB_URI` in
 and set `DB_DATABASE` to the database name. The `.env.example` file shows the
 expected format. Run `php artisan migrate` to create the application's
 collections. Cache, queue, and session data use MongoDB.
+=======
+# CatGym
+A connected experience for members, coaches and gym teams.
+>>>>>>> origin/main
