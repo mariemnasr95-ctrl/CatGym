@@ -10,6 +10,10 @@
         @if (session('error')) <div class="bg-red-100 text-red-800 p-3 rounded mb-4">{{ session('error') }}</div> @endif
 
         <form method="GET" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 bg-white p-4 rounded shadow">
+            <input type="text" name="q" value="{{ request('q') }}" maxlength="100"
+                   placeholder="Search by title, coach or category..."
+                   class="border rounded px-3 py-2 col-span-2 md:col-span-4">
+
             <select name="category_id" class="border rounded">
                 <option value="">All categories</option>
                 @foreach ($categories as $c)
@@ -39,10 +43,17 @@
             </select>
 
             <div class="col-span-2">
+                <label class="text-sm">Min price: <span id="minLabel">{{ request('min_price', 0) }}</span> TND</label>
+                <input type="range" id="minR" name="min_price" min="0" max="{{ $maxPrice }}"
+                       value="{{ request('min_price', 0) }}" class="w-full"
+                       oninput="if (+this.value > +maxR.value) this.value = maxR.value; minLabel.textContent = this.value">
+            </div>
+
+            <div class="col-span-2">
                 <label class="text-sm">Max price: <span id="priceLabel">{{ request('max_price', $maxPrice) }}</span> TND</label>
-                <input type="range" name="max_price" min="0" max="{{ $maxPrice }}"
+                <input type="range" id="maxR" name="max_price" min="0" max="{{ $maxPrice }}"
                        value="{{ request('max_price', $maxPrice) }}" class="w-full"
-                       oninput="priceLabel.textContent = this.value">
+                       oninput="if (+this.value < +minR.value) this.value = minR.value; priceLabel.textContent = this.value">
             </div>
 
             <select name="sort" class="border rounded">

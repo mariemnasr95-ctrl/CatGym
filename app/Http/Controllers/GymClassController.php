@@ -42,6 +42,8 @@ class GymClassController extends Controller
             'level' => 'nullable|in:beginner,intermediate,advanced',
             'day' => 'nullable|in:Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday',
             'max_price' => 'nullable|numeric|min:0',
+            'min_price' => 'nullable|numeric|min:0',
+            'q' => 'nullable|string|max:100',
             'sort' => 'nullable|in:price,start_time,title,popular,coach_rating',
             'dir' => 'nullable|in:asc,desc',
             'available' => 'nullable|boolean',
@@ -71,6 +73,10 @@ class GymClassController extends Controller
             $query->where('price', '<=', (float) $data['max_price']);
         }
 
+        if (isset($data['min_price']) && $data['min_price'] !== '') {
+            $query->where('price', '>=', (float) $data['min_price']);
+        }
+
         $counts = Booking::all()->groupBy('gym_class_id')->map->count();
         $reviewsByClass = Review::all()->groupBy('gym_class_id');
         $stars = [];
@@ -85,6 +91,17 @@ class GymClassController extends Controller
             $coachStars = $stars[(string) $class->coach_id] ?? [];
             $class->coach_rating = $coachStars ? round(array_sum($coachStars) / count($coachStars), 1) : 0;
         });
+
+        if (! empty($data['q'])) {
+            $term = \Illuminate\Support\Str::lower(trim($data['q']));
+            $items = $items->filter(fn ($class) => str_contains(
+                \Illuminate\Support\Str::lower(
+                    $class->title.' '.$class->description.' '.
+                    ($class->category?->name ?? '').' '.($class->coach?->user?->name ?? '')
+                ),
+                $term
+            ));
+        }
 
         if ($request->boolean('available')) {
             $items = $items->filter(fn ($class) => $class->capacity - $class->booked > 0);
